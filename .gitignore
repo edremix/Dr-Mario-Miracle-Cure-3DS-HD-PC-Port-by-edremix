@@ -1,0 +1,17 @@
+# Game dumps and private signing material must never enter this repository.
+*.3ds
+*.cci
+*.cxi
+*.cia
+*.nds
+*.iso
+*.p12
+*.jks
+*.keystore
+signing.json
+local.properties
+.gradle/
+**/build/
+**/jniLibs/
+**/assets/standalone/
+release-assets/
