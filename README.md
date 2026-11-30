@@ -4,9 +4,26 @@ Citra-based standalone Windows and Android editions with 428 captured HD texture
 
 **This repository and its releases contain no game ROM.** Supply a compatible, Citra-readable Dr. Mario: Miracle Cure dump with title ID `000400000013BB00`.
 
+## HD improvements
+
+- Reworked capsule and virus artwork, rounded capsule ends and detached pieces, and additional animation/state variants.
+- Cleaner menus, playfield frames, HUD labels, numbers, controller prompts, special pieces and light effects.
+- Corrected clipping and transparency boundaries while preserving the original texture coordinates.
+- Original-faithful upscaling for remaining portraits, logos, font atlases and model/material textures; original 3D meshes retained.
+- Configurable high-resolution rendering, asynchronous texture loading and a mobile-sized texture pack.
+- English Windows release packaging, ROM import, save-path stability work and Android gamepad fixes.
+
+Read the [complete HD improvement overview](docs/HD-IMPROVEMENTS.md).
+
+## Screenshots
+
+![HD gameplay - original upper 3DS screen](docs/screenshots/gameplay-top-screen-2400x1440.png)
+
+The image above is a lossless crop of the upper 3DS screen. The [screenshot gallery](docs/SCREENSHOTS.md) also includes original **5120 x 1440 (32:9) super-ultrawide** gameplay and menu captures, plus a close-up of the HD sprites. Ultrawide examples show Citra's two-screen layout with original screen proportions, not an extended game camera.
+
 ## Downloads
 
-Open [Releases](../../releases) for the ROM-free packages:
+Open [Releases](https://github.com/edremix/Dr-Mario-Miracle-Cure-3DS-HD-PC-Port-by-edremix/releases) for the ROM-free packages:
 
 - **Windows 1.1:** `DrMario-HD-PC-Port-1.1-Setup-Without-ROM.exe`. Setup asks for a `.3ds`, `.cci` or `.cxi` file, checks its title ID, and copies it into the installation. Windows 10/11 x64 and .NET Framework 4.8 are required for setup. The installer is not Authenticode-signed.
 - **Android 1.0.1:** `DrMario-HD-ohne-ROM-v1.0.1.apk`. Install the APK, choose your ROM once, then start the game. ARM64, Android 9 or newer. Built on Citra Nightly 2104, including the gamepad fixes tested by the user with a GameSir G8 Plus.
