@@ -4,6 +4,8 @@ Citra-based standalone Windows and Android editions with 428 captured HD texture
 
 **This repository and its releases contain no game ROM.** Supply a compatible, Citra-readable Dr. Mario: Miracle Cure dump with title ID `000400000013BB00`.
 
+<a href="https://www.buymeacoffee.com/edremix" target="_blank"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me a Coffee" style="height: 60px !important;width: 217px !important;" ></a>
+
 ## HD improvements
 
 - Reworked capsule and virus artwork, rounded capsule ends and detached pieces, and additional animation/state variants.
