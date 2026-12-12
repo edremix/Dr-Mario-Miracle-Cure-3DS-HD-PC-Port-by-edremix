@@ -1,0 +1,234 @@
+{
+  "$schema": "https://recomplauncher.com/schema/recomplauncher.json",
+  "format": 1,
+  "name": "Dr. Mario Miracle Cure 3DS HD PC-Port by edremix",
+  "repo": "edremix/Dr-Mario-Miracle-Cure-3DS-HD-PC-Port-by-edremix",
+  "inputs": [
+    {
+      "id": "game",
+      "role": "game",
+      "label": "Your Dr. Mario: Miracle Cure ROM (.3ds, .cci or .cxi)",
+      "help": "Use your own Citra-readable dump with title ID 000400000013BB00. Encrypted dumps and CIA installation packages are not supported by this starter.",
+      "formats": [
+        {
+          "type": "file",
+          "extensions": [
+            "3ds",
+            "cci",
+            "cxi"
+          ]
+        }
+      ],
+      "check": {
+        "ids": [
+          "000400000013BB00"
+        ]
+      }
+    }
+  ],
+  "start": {
+    "program": [
+      "DrMario.exe"
+    ],
+    "args": [
+      "--game={input:game}"
+    ]
+  },
+  "config": [
+    {
+      "id": "main",
+      "format": "ini",
+      "file": [
+        {
+          "path": "{install}/Emu/user/config/qt-config.ini"
+        }
+      ],
+      "new": {
+        "Renderer/resolution_factor": "10",
+        "Layout/layout_option": "3",
+        "Utility/custom_textures": "true"
+      },
+      "always": {
+        "Renderer/resolution_factor\\default": "false",
+        "Layout/layout_option\\default": "false",
+        "Utility/custom_textures\\default": "false",
+        "UI/Updater\\check_for_update_on_start": "false",
+        "UI/Updater\\check_for_update_on_start\\default": "false",
+        "UI/Updater\\update_on_close": "false",
+        "UI/Updater\\update_on_close\\default": "false"
+      }
+    }
+  ],
+  "settings": [
+    {
+      "id": "resolution",
+      "label": "Internal resolution",
+      "help": "Higher values sharpen 3D rendering and need more GPU power; HD sprite replacements are separate.",
+      "group": "Graphics",
+      "choices": [
+        {
+          "label": "1x (original)",
+          "set": {
+            "Renderer/resolution_factor": "1"
+          }
+        },
+        {
+          "label": "2x",
+          "set": {
+            "Renderer/resolution_factor": "2"
+          }
+        },
+        {
+          "label": "3x",
+          "set": {
+            "Renderer/resolution_factor": "3"
+          }
+        },
+        {
+          "label": "4x",
+          "set": {
+            "Renderer/resolution_factor": "4"
+          }
+        },
+        {
+          "label": "6x",
+          "set": {
+            "Renderer/resolution_factor": "6"
+          }
+        },
+        {
+          "label": "10x (HD default)",
+          "set": {
+            "Renderer/resolution_factor": "10"
+          }
+        }
+      ],
+      "defaults": {
+        "Renderer/resolution_factor": "10"
+      }
+    },
+    {
+      "id": "layout",
+      "label": "Screen layout",
+      "group": "Graphics",
+      "choices": [
+        {
+          "label": "Original stacked",
+          "set": {
+            "Layout/layout_option": "0"
+          }
+        },
+        {
+          "label": "Upper screen only",
+          "set": {
+            "Layout/layout_option": "1"
+          }
+        },
+        {
+          "label": "Large upper screen",
+          "set": {
+            "Layout/layout_option": "2"
+          }
+        },
+        {
+          "label": "Side by side (HD default)",
+          "set": {
+            "Layout/layout_option": "3"
+          }
+        }
+      ],
+      "defaults": {
+        "Layout/layout_option": "3"
+      }
+    },
+    {
+      "id": "textures",
+      "label": "HD textures",
+      "group": "Graphics",
+      "choices": [
+        {
+          "label": "On",
+          "set": {
+            "Utility/custom_textures": "true"
+          }
+        },
+        {
+          "label": "Off",
+          "set": {
+            "Utility/custom_textures": "false"
+          }
+        }
+      ],
+      "defaults": {
+        "Utility/custom_textures": "true"
+      }
+    },
+    {
+      "id": "window",
+      "label": "Window mode",
+      "in": "args",
+      "choices": [
+        {
+          "label": "Automatic (fullscreen in Big Picture)",
+          "args": []
+        },
+        {
+          "label": "Fullscreen",
+          "args": [
+            "--fullscreen"
+          ]
+        },
+        {
+          "label": "Windowed",
+          "args": [
+            "--windowed"
+          ]
+        }
+      ]
+    }
+  ],
+  "saves": [
+    "{install}/Emu/user/sdmc",
+    "{install}/Emu/user/nand",
+    "{install}/Emu/user/config/qt-config.ini"
+  ],
+  "folders": {
+    "logs": [
+      {
+        "path": "{install}/Emu/user/log"
+      }
+    ],
+    "mods": [
+      {
+        "path": "{install}/Emu/user/load/mods/000400000013BB00"
+      }
+    ]
+  },
+  "actions": [
+    {
+      "id": "mods",
+      "label": "Open Mods Folder",
+      "open": "mods"
+    },
+    {
+      "id": "logs",
+      "label": "Open Logs Folder",
+      "open": "logs"
+    }
+  ],
+  "exit_codes": {
+    "2": "Your ROM could not be found. Pick your copy again on the game's page.",
+    "3": "Choose a Citra-readable Dr. Mario: Miracle Cure .3ds, .cci or .cxi dump (title ID 000400000013BB00).",
+    "4": "The portable user folder could not be initialized. Close any running session and use a short writable library path.",
+    "5": "The portable Citra runtime is missing, could not start, or contains an unsupported maintenance tool. Reinstall the portable ZIP."
+  },
+  "system": {
+    "windows": {
+      "version": "10"
+    }
+  },
+  "looks": {
+    "allowed": false,
+    "reason": "ReShade injection into the bundled Citra runtime has not been validated; use Citra's own graphics settings."
+  }
+}

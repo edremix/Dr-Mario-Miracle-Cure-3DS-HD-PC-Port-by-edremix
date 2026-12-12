@@ -1,5 +1,7 @@
 # Dr. Mario Miracle Cure 3DS HD PC-Port by edremix
 
+<a href="https://recomplauncher.com"><picture><source media="(prefers-color-scheme: dark)" srcset="https://recomplauncher.com/assets/press/launcher/badge-light.svg"><img alt="Get it on RecompLauncher" src="https://recomplauncher.com/assets/press/launcher/badge-dark.svg" height="48"></picture></a>
+
 Citra-based standalone Windows and Android editions with 428 captured HD texture replacements.
 
 **This repository and its releases contain no game ROM.** Supply a compatible, Citra-readable Dr. Mario: Miracle Cure dump with title ID `000400000013BB00`.
@@ -7,6 +9,12 @@ Citra-based standalone Windows and Android editions with 428 captured HD texture
 <a href="https://www.buymeacoffee.com/edremix" target="_blank"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me a Coffee" style="height: 60px !important;width: 217px !important;" ></a>
 
 [![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/J3J51IXR7B)
+
+## RecompLauncher / portable play
+
+The new Windows portable build adds RecompLauncher Easy Setup: select your own `.3ds`, `.cci` or `.cxi` dump, adjust graphics settings and press Play. Extract the ROM-free `DrMario-HD-PC-Port-1.1.1-Windows-x64.zip` to a short writable folder and add it as a local build. The ZIP must be attached to a release before catalog installation can work; the older 1.1 setup EXE is not a launcher package.
+
+Read the [portable setup and build guide](docs/RECOMPLAUNCHER.md). Portable settings, saves and logs are generated under `Emu/user` and are excluded from the ZIP; existing installer saves are not copied automatically. This remains a Citra-based edition. Linux/Proton, Steam Deck and macOS support are untested.
 
 ## HD improvements
 
