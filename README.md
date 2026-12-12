@@ -12,7 +12,7 @@ Citra-based standalone Windows and Android editions with 428 captured HD texture
 
 ## RecompLauncher / portable play
 
-The new Windows portable build adds RecompLauncher Easy Setup: select your own `.3ds`, `.cci` or `.cxi` dump, adjust graphics settings and press Play. Extract the ROM-free `DrMario-HD-PC-Port-1.1.1-Windows-x64.zip` to a short writable folder and add it as a local build. The ZIP must be attached to a release before catalog installation can work; the older 1.1 setup EXE is not a launcher package.
+The new Windows portable build adds RecompLauncher Easy Setup: select your own `.3ds`, `.cci` or `.cxi` dump, adjust graphics settings and press Play. Extract the ROM-free `DrMario-HD-PC-Port-1.1.1-Windows-x64.zip` to a short writable folder and add it as a local build. The portable ZIP is available in release 1.1.1; catalog installation also needs RecompLauncher listing approval. The older 1.1 setup EXE is a legacy manual-install package.
 
 Read the [portable setup and build guide](docs/RECOMPLAUNCHER.md). Portable settings, saves and logs are generated under `Emu/user` and are excluded from the ZIP; existing installer saves are not copied automatically. This remains a Citra-based edition. Linux/Proton, Steam Deck and macOS support are untested.
 
@@ -37,8 +37,9 @@ The image above is a lossless crop of the upper 3DS screen. The [screenshot gall
 
 Open [Releases](https://github.com/edremix/Dr-Mario-Miracle-Cure-3DS-HD-PC-Port-by-edremix/releases) for the ROM-free packages:
 
-- **Windows 1.1:** `DrMario-HD-PC-Port-1.1-Setup-Without-ROM.exe`. Setup asks for a `.3ds`, `.cci` or `.cxi` file, checks its title ID, and copies it into the installation. Windows 10/11 x64 and .NET Framework 4.8 are required for setup. The installer is not Authenticode-signed.
-- **Android 1.0.1:** `DrMario-HD-ohne-ROM-v1.0.1.apk`. Install the APK, choose your ROM once, then start the game. ARM64, Android 9 or newer. Built on Citra Nightly 2104, including the gamepad fixes tested by the user with a GameSir G8 Plus.
+- **Windows portable 1.1.1:** `DrMario-HD-PC-Port-1.1.1-Windows-x64.zip`, with RecompLauncher support and direct ROM selection. See the [portable setup guide](docs/RECOMPLAUNCHER.md).
+- **Windows installer 1.1 (legacy):** `DrMario-HD-PC-Port-1.1-Setup-Without-ROM.exe`. Setup asks for a `.3ds`, `.cci` or `.cxi` file, checks its title ID, and copies it into the installation. Windows 10/11 x64 and .NET Framework 4.8 are required for setup. The installer is not Authenticode-signed.
+- **Android 1.1.2:** `DrMario-HD-1.1.2-Android-arm64.apk`. ROM-free update with RecompLauncher save-door integration, automatic return to its library, improved controller menu navigation and Android TV entry. ARM64, Android 9 or newer; same package/signing key as Android 1.0.1. See the [Android update and cloud-save guide](docs/ANDROID-RECOMPLAUNCHER.md).
 - Edition source archives and the English Windows setup guide are attached to the release.
 
 ## Windows installation and setup
@@ -55,9 +56,11 @@ The established Windows save location is `<Documents>/Codex/DrMario-Daten`. Clos
 
 ## Android controls and setup
 
+Install the new APK over Android 1.0.1; do not uninstall first. Existing ROM import, local saves and mappings stay in place.
+
 Pair a Bluetooth controller before starting the app. Use **Gamepad-Belegung** to map inputs in this app. Standard Android controller mappings are provided as fallback. **Gamepad testen** in the starter displays incoming Android keys and axes. Mappings in a separate Citra installation do not transfer to this app.
 
-The Android edition uses a historical Citra core with 4 KB ELF segment alignment. A phone with a 16 KB Android kernel may need Android's compatibility mode. Windows and Android have separate saves; the two Android package IDs also store data independently.
+The Android edition uses a historical Citra core with 4 KB ELF segment alignment. A phone with a 16 KB Android kernel may need Android's compatibility mode. Windows and Android have separate cloud-save sets; the two Android package IDs also store data independently. Android 1.1.2 exposes only this game's normal save folder to the officially signed RecompLauncher; no ROM, textures, emulator settings or keys are exposed. A real device/cloud round-trip test is still required.
 
 ## Source and build information
 
@@ -68,6 +71,6 @@ The Android edition uses a historical Citra core with 4 KB ELF segment alignment
 
 ## Attribution and validation
 
-Release packaging and HD work: **edremix**. Powered by **Citra Nightly 2104 / commit 0ff3440**. Citra software is GPL-2.0-or-later; see [LICENSE-Citra.txt](LICENSE-Citra.txt) and the source archives. Game artwork and trademarks retain their respective ownership. This is an unofficial project.
+Release packaging and HD work: **edremix**. Powered by **Citra Nightly 2104 / commit 0ff3440**. The unchanged upstream RecompSaveDoor component is GPL-3.0 and its license is included in Android assets/licenses; see [Android attribution](docs/ANDROID-RECOMPLAUNCHER.md#source-and-licenses). Citra software is GPL-2.0-or-later; see [LICENSE-Citra.txt](LICENSE-Citra.txt) and the source archives. Game artwork and trademarks retain their respective ownership. This is an unofficial project.
 
 Windows installation, ROM import, update preservation, uninstallation and all 428 replacement texture hashes were checked. The Android gamepad correction passed automated mapping checks and was confirmed working by the user. Full coverage of every game mode and animation is not independently established beyond the captured textures.

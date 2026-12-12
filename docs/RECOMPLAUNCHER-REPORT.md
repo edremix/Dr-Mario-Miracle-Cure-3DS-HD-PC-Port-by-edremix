@@ -1,5 +1,7 @@
 # RecompLauncher integration report
 
+This report records the Windows 1.1.1 integration. The later Android 1.1.2 save-door and menu work is documented in [the Android guide](ANDROID-RECOMPLAUNCHER.md); its test limits supersede the Android follow-up status below.
+
 ## What I added
 
 - A format-1 root `recomplauncher.json`: named ROM input, verified title-ID check, direct start, internal resolution/layout/HD texture/window settings, exact portable save/config/log/mod paths, folder buttons, Windows requirement and actionable exit codes. There was no existing profile in the repository or 1.1 installer payload.
