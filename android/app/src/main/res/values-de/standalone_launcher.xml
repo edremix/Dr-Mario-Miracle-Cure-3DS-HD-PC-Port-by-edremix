@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="standalone_play">Spiel starten</string>
+    <string name="standalone_choose_rom">ROM auswählen</string>
+    <string name="standalone_settings">Einstellungen</string>
+    <string name="standalone_map_gamepad">Gamepad-Belegung</string>
+    <string name="standalone_test_gamepad">Gamepad testen</string>
+    <string name="standalone_return_library">Zur Bibliothek</string>
+    <string name="standalone_exit">Beenden</string>
+    <string name="standalone_cloud_hint">Für Spielstand-Sicherungen und Cloud-Synchronisierung über RecompLauncher öffnen. Gamepad: Steuerkreuz oder Stick zum Navigieren, A zum Auswählen, B zum Beenden. Im Spiel öffnet Zurück oder die unbelegte Menü-/Mode-Taste das Citra-Menü.</string>
+    <string name="standalone_preparing_hd">HD-Grafiken werden vorbereitet…</string>
+    <string name="standalone_preparing_game">Spiel wird eingerichtet…</string>
+    <string name="standalone_ready">Bereit</string>
+    <string name="standalone_choose_hint">Wähle deine Dr.-Mario-ROM aus.</string>
+    <string name="standalone_setup_failed">Die Einrichtung konnte nicht abgeschlossen werden.</string>
+    <string name="standalone_importing">ROM wird importiert…</string>
+    <string name="standalone_open_failed">Die Datei konnte nicht geöffnet werden.</string>
+    <string name="standalone_finishing">Das Spiel wird beendet und speichert…</string>
+    <string name="standalone_still_running">Das Spiel wird noch beendet. Warte vor der Rückkehr zur Bibliothek.</string>
+</resources>

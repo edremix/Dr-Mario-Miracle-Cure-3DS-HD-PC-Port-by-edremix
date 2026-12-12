@@ -79,6 +79,7 @@ class EmulationFragment : Fragment(), SurfaceHolder.Callback, Choreographer.Fram
 
     private var _binding: FragmentEmulationBinding? = null
     private val binding get() = _binding!!
+    val isControllerMenuOpen: Boolean get() = _binding?.drawerLayout?.isOpen == true
 
     private val args by navArgs<EmulationFragmentArgs>()
 
@@ -190,10 +191,13 @@ class EmulationFragment : Fragment(), SurfaceHolder.Callback, Choreographer.Fram
 
             override fun onDrawerOpened(drawerView: View) {
                 binding.drawerLayout.setDrawerLockMode(DrawerLayout.LOCK_MODE_UNLOCKED)
+                emulationActivity.releaseGamepadForMenu()
+                binding.inGameMenu.requestFocus(View.FOCUS_DOWN)
             }
 
             override fun onDrawerClosed(drawerView: View) {
                 binding.drawerLayout.setDrawerLockMode(EmulationMenuSettings.drawerLockMode)
+                binding.surfaceInputOverlay.requestFocus()
             }
 
             override fun onDrawerStateChanged(newState: Int) {

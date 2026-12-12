@@ -1,5 +1,14 @@
 # Changelog
 
+## Android 1.1.2 (versionCode 412)
+
+- Add the unchanged official RecompLauncher save door, restricted to this title's existing SDMC data folder and the signed launcher. No save migration or broad storage permission.
+- Return to the RecompLauncher library after a launcher-started game stops.
+- Add controller-focus navigation to the starter and Citra drawer; menu inputs no longer go into the game, and explicit in-game mappings stay in effect.
+- Add Android TV launcher entry/banner, scrollable landscape-friendly starter, and English/German launcher strings.
+- Keep the existing package ID, release key, all seven native libraries and all 428 HD textures. Updates preserve ROM import, saves and mappings. No ROM is distributed.
+- Android/Windows cloud sets stay separate; no cross-platform synchronization is advertised. Device and real-cloud verification remain pending.
+
 ## Windows portable 1.1.1
 
 - Add a ROM-free Windows x64 ZIP and RecompLauncher Easy Setup, title-ID checking, graphics settings, save backups and folder buttons.

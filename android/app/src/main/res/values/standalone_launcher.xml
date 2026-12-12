@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="standalone_play">Start game</string>
+    <string name="standalone_choose_rom">Choose ROM</string>
+    <string name="standalone_settings">Settings</string>
+    <string name="standalone_map_gamepad">Map gamepad</string>
+    <string name="standalone_test_gamepad">Test gamepad</string>
+    <string name="standalone_return_library">Return to library</string>
+    <string name="standalone_exit">Exit</string>
+    <string name="standalone_cloud_hint">Open from RecompLauncher to use its game-save backups and cloud sync. Gamepad: D-pad or stick to move, A to select, B to exit. In game, Back or the unmapped Menu/Mode button opens the Citra menu.</string>
+    <string name="standalone_preparing_hd">Preparing HD textures…</string>
+    <string name="standalone_preparing_game">Setting up game…</string>
+    <string name="standalone_ready">Ready</string>
+    <string name="standalone_choose_hint">Choose your Dr. Mario ROM.</string>
+    <string name="standalone_setup_failed">Setup could not be completed.</string>
+    <string name="standalone_importing">Importing ROM…</string>
+    <string name="standalone_open_failed">The file could not be opened.</string>
+    <string name="standalone_finishing">Waiting for the game to finish saving…</string>
+    <string name="standalone_still_running">The game is still closing. Wait before returning to the library.</string>
+</resources>

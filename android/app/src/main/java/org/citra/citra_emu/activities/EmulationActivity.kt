@@ -28,6 +28,8 @@ import androidx.preference.PreferenceManager
 import org.citra.citra_emu.CitraApplication
 import org.citra.citra_emu.NativeLibrary
 import org.citra.citra_emu.standalone.GamepadDefaults
+import org.citra.citra_emu.standalone.MenuInput
+import org.citra.citra_emu.fragments.EmulationFragment
 import org.citra.citra_emu.R
 import org.citra.citra_emu.camera.StillImageCameraHelper.OnFilePickerResult
 import org.citra.citra_emu.contracts.OpenFileResultContract
@@ -58,6 +60,21 @@ class EmulationActivity : AppCompatActivity() {
     private lateinit var screenAdjustmentUtil: ScreenAdjustmentUtil
     private lateinit var hotkeyUtility: HotkeyUtility
     private val dpadState = GamepadDefaults.DpadState()
+    private val menuInput = MenuInput()
+    private var menuConfirmPressed = false
+    private fun emulationFragment(): EmulationFragment? =
+        (supportFragmentManager.findFragmentById(R.id.fragment_container) as? NavHostFragment)
+            ?.childFragmentManager?.primaryNavigationFragment as? EmulationFragment
+
+    fun releaseGamepadForMenu() {
+        dpadState.clear(); menuInput.reset(); menuConfirmPressed = false
+        if (!NativeLibrary.isRunning()) return
+        for (button in (700..712) + listOf(773,774)) {
+            NativeLibrary.onGamePadEvent(NativeLibrary.TouchScreenDevice, button, NativeLibrary.ButtonState.RELEASED)
+        }
+        NativeLibrary.onGamePadMoveEvent(NativeLibrary.TouchScreenDevice, 713, 0f, 0f)
+        NativeLibrary.onGamePadMoveEvent(NativeLibrary.TouchScreenDevice, 718, 0f, 0f)
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         ThemeUtil.setTheme(this)
@@ -193,6 +210,28 @@ class EmulationActivity : AppCompatActivity() {
     @Suppress("DEPRECATION")
     @SuppressLint("GestureBackNavigation")
     override fun dispatchKeyEvent(event: KeyEvent): Boolean {
+        val fragment = emulationFragment()
+        val explicitlyMapped = preferences.contains(InputBindingSetting.getInputButtonKey(event.keyCode))
+        if (event.keyCode == KeyEvent.KEYCODE_BACK || event.keyCode == KeyEvent.KEYCODE_MENU ||
+            (event.keyCode == KeyEvent.KEYCODE_BUTTON_MODE && !explicitlyMapped)) {
+            if (event.action == KeyEvent.ACTION_DOWN && event.repeatCount == 0) onBackPressedDispatcher.onBackPressed()
+            return true
+        }
+        if (fragment?.isControllerMenuOpen == true) {
+            if (event.keyCode == KeyEvent.KEYCODE_BUTTON_B) {
+                if (event.action == KeyEvent.ACTION_UP) onBackPressedDispatcher.onBackPressed()
+                return true
+            }
+            if (event.keyCode == KeyEvent.KEYCODE_BUTTON_A) {
+                if (event.action == KeyEvent.ACTION_DOWN && event.repeatCount == 0) menuConfirmPressed = true
+                if (event.action == KeyEvent.ACTION_UP) {
+                    if (menuConfirmPressed) currentFocus?.performClick()
+                    menuConfirmPressed = false
+                }
+                return true
+            }
+            return super.dispatchKeyEvent(event)
+        }
         // TODO: Move this check into native code - prevents crash if input pressed before starting emulation
         if (!NativeLibrary.isRunning()) {
             return super.dispatchKeyEvent(event)
@@ -206,10 +245,6 @@ class EmulationActivity : AppCompatActivity() {
                 // On some devices, the back gesture / button press is not intercepted by androidx
                 // and fails to open the emulation menu. So we're stuck running deprecated code to
                 // cover for either a fault on androidx's side or in OEM skins (MIUI at least)
-                if (event.keyCode == KeyEvent.KEYCODE_BACK) {
-                    onBackPressed()
-                }
-
                 hotkeyUtility.handleHotkey(button)
 
                 // Normal key events.
@@ -241,6 +276,15 @@ class EmulationActivity : AppCompatActivity() {
     }
 
     override fun dispatchGenericMotionEvent(event: MotionEvent): Boolean {
+        if (emulationFragment()?.isControllerMenuOpen == true) {
+            if (event.source and InputDevice.SOURCE_CLASS_JOYSTICK != 0 && event.action == MotionEvent.ACTION_MOVE) {
+                val direction = menuInput.direction(event.getAxisValue(MotionEvent.AXIS_X), event.getAxisValue(MotionEvent.AXIS_Y),
+                    event.getAxisValue(MotionEvent.AXIS_HAT_X), event.getAxisValue(MotionEvent.AXIS_HAT_Y), event.eventTime)
+                if (direction != 0) currentFocus?.focusSearch(direction)?.requestFocus()
+                return true
+            }
+            return super.dispatchGenericMotionEvent(event)
+        }
         // TODO: Move this check into native code - prevents crash if input pressed before starting emulation
         if (!NativeLibrary.isRunning()) {
             return super.dispatchGenericMotionEvent(event)
