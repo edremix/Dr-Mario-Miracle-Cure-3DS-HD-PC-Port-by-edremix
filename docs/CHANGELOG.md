@@ -1,5 +1,14 @@
 # Changelog
 
+## Windows installer 1.1.2
+
+- Add the ROM-free import installer to the shared `v1.1.2` release alongside Windows portable and Android.
+- Update setup/uninstaller assembly versions, setup labels, Windows Installed apps DisplayVersion and installed launcher About text to 1.1.2.
+- Retain the original installer product identity, default folder, external save routing, ROM import and in-place configuration preservation.
+- Include updated English HTML/Markdown setup documentation, corresponding sources and an import-only reproducible build script.
+- Keep the original Citra runtime, all 428 HD textures and clean default configuration unchanged. This installer uses the established installer paths, separate from the portable/RecompLauncher edition.
+
+
 ## Shared Windows and Android 1.1.2
 
 - Publish the Windows x64 portable ZIP and Android ARM64 APK on one release page, tag `v1.1.2`.

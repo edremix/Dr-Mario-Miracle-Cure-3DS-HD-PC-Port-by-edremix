@@ -27,7 +27,7 @@ int WINAPI wWinMain(HINSTANCE instance,HINSTANCE previous,PWSTR command,int show
         return result;
     }
     if(args)LocalFree(args);
-    if(about){MessageBoxW(NULL,L"Dr. Mario Miracle Cure 3DS HD PC-Port by edremix\nRelease 1.1\nCitra-based Windows edition with HD textures.",L"About - Dr. Mario Miracle Cure 3DS HD PC-Port by edremix",MB_OK|MB_ICONINFORMATION);return 0;}
+    if(about){MessageBoxW(NULL,L"Dr. Mario Miracle Cure 3DS HD PC-Port by edremix\nRelease 1.1.2\nCitra-based Windows edition with HD textures.",L"About - Dr. Mario Miracle Cure 3DS HD PC-Port by edremix",MB_OK|MB_ICONINFORMATION);return 0;}
     if(GetFileAttributesW(exe)==INVALID_FILE_ATTRIBUTES || GetFileAttributesW(game)==INVALID_FILE_ATTRIBUTES) {
         MessageBoxW(NULL,L"The installation is incomplete. Please run the installer again. The Emu and Game folders must be next to DrMario.exe.",L"Dr. Mario Miracle Cure 3DS HD PC-Port by edremix",MB_OK|MB_ICONERROR);return 1;
     }

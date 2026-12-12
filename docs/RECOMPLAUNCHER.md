@@ -1,6 +1,6 @@
 # RecompLauncher support
 
-This is the existing **Citra-based** HD edition, not a native recompilation. Integration does not change gameplay, HD artwork, the emulator core or save/config formats. Windows portable 1.1.1 introduces the profile; the older 1.1 installer has no profile and is not a RecompLauncher download.
+This is the existing **Citra-based** HD edition, not a native recompilation. Integration does not change gameplay, HD artwork, the emulator core or save/config formats. Windows portable 1.1.1 introduces the profile; the conventional installer (now also version 1.1.2) has no profile and is not a RecompLauncher download.
 
 ## Play on Windows
 
@@ -49,7 +49,7 @@ Use Python 3, Visual Studio C++ x64 Build Tools and a Windows SDK. Supply the un
 python windows/build-portable.py --runtime "D:\BuildInputs\Emu" --textures "D:\BuildInputs\Emu\user\load\textures" --citra-source "D:\BuildInputs\citra-unified-source-20240303-0ff3440.tar.xz" --output "D:\Release"
 ```
 
-The script compiles the same `DrMario.exe` players start, packages runtime files through an allowlist, checks for forbidden files, checks all 428 HD textures, includes the profile beside the executable and corresponding native source under `Sources`, verifies ZIP CRCs and writes SHA-256 checksums. Defaults are shipped separately as `Defaults/qt-config.ini`. Publish the resulting Windows ZIP as the PC build; keep source archives clearly named `source`/`Sources`. The old setup EXE is a legacy manual-install download, not the launcher artifact.
+The script compiles the same `DrMario.exe` players start, packages runtime files through an allowlist, checks for forbidden files, checks all 428 HD textures, includes the profile beside the executable and corresponding native source under `Sources`, verifies ZIP CRCs and writes SHA-256 checksums. Defaults are shipped separately as `Defaults/qt-config.ini`. Publish the resulting Windows ZIP as the PC build; keep source archives clearly named `source`/`Sources`. The updated 1.1.2 setup EXE is a conventional installer download on the shared release, not the RecompLauncher artifact; see [installer setup](WINDOWS-INSTALLER.md).
 
 Optionally pass `--android-apk PATH` to copy the existing signed **ROM-free Android 1.1.2** APK to `DrMario-HD-1.1.2-Android-arm64.apk`. Both build version defaults are now 1.1.2. The APK is copied byte for byte to preserve its signature; passing another APK does not change its embedded version. Future Android code changes must increase `versionCode`, preserve the application ID and use the original release key. Never publish the bundled-ROM flavor.
 

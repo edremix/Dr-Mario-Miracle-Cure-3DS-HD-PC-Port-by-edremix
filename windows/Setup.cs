@@ -15,11 +15,12 @@ using Microsoft.Win32;
 [assembly:System.Reflection.AssemblyTitle("Dr. Mario Miracle Cure 3DS HD PC-Port by edremix")]
 [assembly:System.Reflection.AssemblyProduct("Dr. Mario Miracle Cure 3DS HD PC-Port by edremix")]
 [assembly:System.Reflection.AssemblyCompany("edremix")]
-[assembly:System.Reflection.AssemblyVersion("1.1.0.0")]
-[assembly:System.Reflection.AssemblyFileVersion("1.1.0.0")]
+[assembly:System.Reflection.AssemblyVersion("1.1.2.0")]
+[assembly:System.Reflection.AssemblyFileVersion("1.1.2.0")]
 
 internal static class Program {
     internal const string Title="Dr. Mario Miracle Cure 3DS HD PC-Port by edremix";
+    internal const string Version="1.1.2";
     internal const string ProductId="edremix-drmario-hd-windows-1";
     internal const string RegPath=@"Software\edremix\DrMarioHD";
     internal const string UninstallKey=@"Software\Microsoft\Windows\CurrentVersion\Uninstall\DrMarioHD";
@@ -180,7 +181,7 @@ internal static class Program {
         }finally{Marshal.FinalReleaseComObject(shell);}
         using(var key=Registry.CurrentUser.CreateSubKey(RegPath))key.SetValue("InstallDir",root);
         using(var key=Registry.CurrentUser.CreateSubKey(UninstallKey)) {
-            key.SetValue("DisplayName",Title);key.SetValue("DisplayVersion","1.1");key.SetValue("Publisher","edremix");key.SetValue("InstallLocation",root);
+            key.SetValue("DisplayName",Title);key.SetValue("DisplayVersion",Version);key.SetValue("Publisher","edremix");key.SetValue("InstallLocation",root);
             key.SetValue("UninstallString","\""+Path.Combine(root,"Uninstall.exe")+"\"");key.SetValue("DisplayIcon",Path.Combine(root,"DrMario.exe"));
             key.SetValue("NoModify",1,RegistryValueKind.DWord);key.SetValue("NoRepair",1,RegistryValueKind.DWord);
         }
@@ -226,10 +227,10 @@ internal sealed class SetupForm:Form {
     readonly Label status=new Label();readonly Button install=new Button();readonly Button cancel=new Button();
     readonly Button browseDestination=new Button(),browseRom=new Button();
     public SetupForm(string target,string source) {
-        Text="Dr. Mario HD PC-Port 1.1 Setup";ClientSize=new Size(720,470);Font=new Font("Segoe UI",10);StartPosition=FormStartPosition.CenterScreen;
+        Text="Dr. Mario HD PC-Port "+Program.Version+" Setup";ClientSize=new Size(720,470);Font=new Font("Segoe UI",10);StartPosition=FormStartPosition.CenterScreen;
         FormBorderStyle=FormBorderStyle.FixedDialog;MaximizeBox=false;Icon=Icon.ExtractAssociatedIcon(Application.ExecutablePath);
         var title=new Label{Text=Program.Title,Font=new Font("Segoe UI",16,FontStyle.Bold),ForeColor=Color.FromArgb(0,87,101),Location=new Point(24,20),Size=new Size(672,62)};Controls.Add(title);
-        Controls.Add(new Label{Text="Release 1.1 | Windows x64 | "+(Program.Bundled?"With ROM":"ROM Import")+"\nIncludes Citra and all 428 HD textures.",Location=new Point(24,88),Size=new Size(672,52)});
+        Controls.Add(new Label{Text="Release "+Program.Version+" | Windows x64 | "+(Program.Bundled?"With ROM":"ROM Import")+"\nIncludes Citra and all 428 HD textures.",Location=new Point(24,88),Size=new Size(672,52)});
         Controls.Add(new Label{Text="Installation folder",Location=new Point(24,148),AutoSize=true});
         destination.Text=target;destination.SetBounds(24,174,565,28);Controls.Add(destination);
         browseDestination.Text="Browse...";browseDestination.SetBounds(600,172,96,30);browseDestination.Click+=delegate{using(var dialog=new FolderBrowserDialog{Description="Choose the Dr. Mario installation folder",SelectedPath=destination.Text,ShowNewFolderButton=true})if(dialog.ShowDialog(this)==DialogResult.OK)destination.Text=dialog.SelectedPath;};Controls.Add(browseDestination);
