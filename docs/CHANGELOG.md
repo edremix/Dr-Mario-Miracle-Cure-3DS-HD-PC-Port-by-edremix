@@ -1,5 +1,13 @@
 # Changelog
 
+## Shared Windows and Android 1.1.2
+
+- Publish the Windows x64 portable ZIP and Android ARM64 APK on one release page, tag `v1.1.2`.
+- Rebuild the Windows launcher with file/product version 1.1.2.0 and set both packaging version defaults to 1.1.2.
+- Keep Android 1.1.2 (versionCode 412) byte-identical to its signed Android-only release; no reinstall is needed for users already on 1.1.2.
+- Keep the Citra runtimes, HD textures, gameplay and data formats unchanged. Supply shared download links, platform guides, corresponding sources and SHA-256 checksums.
+- Older platform releases and the legacy 1.1 installer remain historical downloads. All public packages remain ROM-free.
+
 ## Android 1.1.2 (versionCode 412)
 
 - Add the unchanged official RecompLauncher save door, restricted to this title's existing SDMC data folder and the signed launcher. No save migration or broad storage permission.

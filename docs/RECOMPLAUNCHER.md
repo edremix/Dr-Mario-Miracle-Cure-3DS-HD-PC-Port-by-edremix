@@ -4,7 +4,7 @@ This is the existing **Citra-based** HD edition, not a native recompilation. Int
 
 ## Play on Windows
 
-Extract `DrMario-HD-PC-Port-1.1.1-Windows-x64.zip` to a **short, writable local folder**, then add that folder using RecompLauncher's Developer tools / Add a build. Catalog installation needs the portable ZIP attached to a release and the project listed on RecompLauncher. The integration does not claim that listing or the new download is already live.
+Extract `DrMario-HD-PC-Port-1.1.2-Windows-x64.zip` to a **short, writable local folder**, then add that folder using RecompLauncher's Developer tools / Add a build. Catalog installation needs the portable ZIP attached to a release and the project listed on RecompLauncher. The Windows ZIP and Android APK share [release 1.1.2](https://github.com/edremix/Dr-Mario-Miracle-Cure-3DS-HD-PC-Port-by-edremix/releases/tag/v1.1.2); catalog listing approval is separate.
 
 Easy Setup asks for your own Citra-readable `.3ds`, `.cci` or `.cxi` copy, title ID `000400000013BB00`. The ID identifies the game but does not certify decryption or an exact dump revision. CIA packages are not direct-play inputs to this starter. No ROM, decryption keys or firmware are downloaded or included.
 
@@ -51,7 +51,7 @@ python windows/build-portable.py --runtime "D:\BuildInputs\Emu" --textures "D:\B
 
 The script compiles the same `DrMario.exe` players start, packages runtime files through an allowlist, checks for forbidden files, checks all 428 HD textures, includes the profile beside the executable and corresponding native source under `Sources`, verifies ZIP CRCs and writes SHA-256 checksums. Defaults are shipped separately as `Defaults/qt-config.ini`. Publish the resulting Windows ZIP as the PC build; keep source archives clearly named `source`/`Sources`. The old setup EXE is a legacy manual-install download, not the launcher artifact.
 
-Optionally pass `--android-apk PATH` to copy the existing signed **ROM-free** APK to `DrMario-HD-1.0.1-Android-arm64.apk`. For Android 1.1.2, also pass `--android-version 1.1.2`; the default filename remains 1.0.1 to reproduce the original Windows 1.1.1 bundle. This is a byte-for-byte filename normalization, not an Android update; do not publish both names in the same new release. Future Android code changes must increase `versionCode`, preserve the application ID and use the original release key. Never publish the bundled-ROM flavor.
+Optionally pass `--android-apk PATH` to copy the existing signed **ROM-free Android 1.1.2** APK to `DrMario-HD-1.1.2-Android-arm64.apk`. Both build version defaults are now 1.1.2. The APK is copied byte for byte to preserve its signature; passing another APK does not change its embedded version. Future Android code changes must increase `versionCode`, preserve the application ID and use the original release key. Never publish the bundled-ROM flavor.
 
 Android 1.1.2 adds the official save door for its existing private game-save folder, launcher return behavior, controller-menu routing and an Android TV launcher entry/banner. The PC profile does not set `android_saves_shared`: Android and PC backups remain separate. See the [Android setup/update guide](ANDROID-RECOMPLAUNCHER.md). Real Android device, Binder authentication and cloud round-trip tests are still pending.
 

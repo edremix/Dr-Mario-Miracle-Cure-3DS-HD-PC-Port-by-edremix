@@ -12,7 +12,7 @@ Citra-based standalone Windows and Android editions with 428 captured HD texture
 
 ## RecompLauncher / portable play
 
-The new Windows portable build adds RecompLauncher Easy Setup: select your own `.3ds`, `.cci` or `.cxi` dump, adjust graphics settings and press Play. Extract the ROM-free `DrMario-HD-PC-Port-1.1.1-Windows-x64.zip` to a short writable folder and add it as a local build. The portable ZIP is available in release 1.1.1; catalog installation also needs RecompLauncher listing approval. The older 1.1 setup EXE is a legacy manual-install package.
+The new Windows portable build adds RecompLauncher Easy Setup: select your own `.3ds`, `.cci` or `.cxi` dump, adjust graphics settings and press Play. Extract the ROM-free `DrMario-HD-PC-Port-1.1.2-Windows-x64.zip` to a short writable folder and add it as a local build. The portable ZIP is available alongside Android in the shared release 1.1.2; catalog installation also needs RecompLauncher listing approval. The older 1.1 setup EXE is a legacy manual-install package.
 
 Read the [portable setup and build guide](docs/RECOMPLAUNCHER.md). Portable settings, saves and logs are generated under `Emu/user` and are excluded from the ZIP; existing installer saves are not copied automatically. This remains a Citra-based edition. Linux/Proton, Steam Deck and macOS support are untested.
 
@@ -35,12 +35,12 @@ The image above is a lossless crop of the upper 3DS screen. The [screenshot gall
 
 ## Downloads
 
-Open [Releases](https://github.com/edremix/Dr-Mario-Miracle-Cure-3DS-HD-PC-Port-by-edremix/releases) for the ROM-free packages:
+Open the [shared Windows and Android release 1.1.2](https://github.com/edremix/Dr-Mario-Miracle-Cure-3DS-HD-PC-Port-by-edremix/releases/tag/v1.1.2) for the current ROM-free packages. Both editions use release version **1.1.2**; older releases remain available as history:
 
-- **Windows portable 1.1.1:** `DrMario-HD-PC-Port-1.1.1-Windows-x64.zip`, with RecompLauncher support and direct ROM selection. See the [portable setup guide](docs/RECOMPLAUNCHER.md).
+- **Windows portable 1.1.2:** `DrMario-HD-PC-Port-1.1.2-Windows-x64.zip`, with RecompLauncher support and direct ROM selection. See the [portable setup guide](docs/RECOMPLAUNCHER.md).
 - **Windows installer 1.1 (legacy):** `DrMario-HD-PC-Port-1.1-Setup-Without-ROM.exe`. Setup asks for a `.3ds`, `.cci` or `.cxi` file, checks its title ID, and copies it into the installation. Windows 10/11 x64 and .NET Framework 4.8 are required for setup. The installer is not Authenticode-signed.
 - **Android 1.1.2:** `DrMario-HD-1.1.2-Android-arm64.apk`. ROM-free update with RecompLauncher save-door integration, automatic return to its library, improved controller menu navigation and Android TV entry. ARM64, Android 9 or newer; same package/signing key as Android 1.0.1. See the [Android update and cloud-save guide](docs/ANDROID-RECOMPLAUNCHER.md).
-- Edition source archives and the English Windows setup guide are attached to the release.
+- The Android source archive, Windows portable guide, Android setup guide and SHA-256 checksums are attached to the shared release. Windows corresponding source is also included inside the portable ZIP. The legacy installer stays on release 1.1.
 
 ## Windows installation and setup
 
@@ -56,7 +56,7 @@ The established Windows save location is `<Documents>/Codex/DrMario-Daten`. Clos
 
 ## Android controls and setup
 
-Install the new APK over Android 1.0.1; do not uninstall first. Existing ROM import, local saves and mappings stay in place.
+Install the new APK over Android 1.0.1 or 1.1.2; do not uninstall first. Existing ROM import, local saves and mappings stay in place.
 
 Pair a Bluetooth controller before starting the app. Use **Gamepad-Belegung** to map inputs in this app. Standard Android controller mappings are provided as fallback. **Gamepad testen** in the starter displays incoming Android keys and axes. Mappings in a separate Citra installation do not transfer to this app.
 
