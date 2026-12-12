@@ -4,6 +4,7 @@
 #include <shellapi.h>
 #include <shlobj.h>
 #include <wchar.h>
+#include "portable.h"
 
 int WINAPI wWinMain(HINSTANCE instance,HINSTANCE previous,PWSTR command,int show) {
     (void)instance;(void)previous;(void)command;(void)show;
@@ -19,6 +20,11 @@ int WINAPI wWinMain(HINSTANCE instance,HINSTANCE previous,PWSTR command,int show
         if(!wcscmp(args[i],L"--settings") || !wcscmp(args[i],L"--einstellungen"))settings=1;
         if(!wcscmp(args[i],L"--about"))about=1;
         if(!wcscmp(args[i],L"--validate"))validate=1;
+    }
+    if(PortableRequested(base,args,count)) {
+        int result=PortableMain(base,args,count,settings,about,validate);
+        if(args)LocalFree(args);
+        return result;
     }
     if(args)LocalFree(args);
     if(about){MessageBoxW(NULL,L"Dr. Mario Miracle Cure 3DS HD PC-Port by edremix\nRelease 1.1\nCitra-based Windows edition with HD textures.",L"About - Dr. Mario Miracle Cure 3DS HD PC-Port by edremix",MB_OK|MB_ICONINFORMATION);return 0;}
