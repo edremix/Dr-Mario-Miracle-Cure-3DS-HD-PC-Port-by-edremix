@@ -55,7 +55,7 @@ def build(args):
     if result.returncode:
         raise RuntimeError('Build failed; see build.log (exit '+str(result.returncode)+').')
     source=ROOT/'app/build/outputs/apk/importRom/release/app-importRom-release.apk'
-    target=args.output/'DrMario-HD-1.1.2-Android-arm64.apk'
+    target=args.output/'DrMario-HD-1.1.3-Android-arm64.apk'
     shutil.copyfile(source,target)
     signer=[str(args.jdk.resolve()/'bin/java.exe'),'-jar',str(args.sdk.resolve()/'build-tools/34.0.0/lib/apksigner.jar')]
     certificates=[]
@@ -83,11 +83,11 @@ def build(args):
                 assert sha(textures.read(name))==hashes[name]
     badging=subprocess.check_output([str(args.sdk.resolve()/'build-tools/34.0.0/aapt2.exe'),'dump','badging',str(target.resolve())],text=True)
     assert "package: name='de.edremix.drmario.importer'" in badging
-    assert "versionCode='412'" in badging and "versionName='1.1.2'" in badging
+    assert "versionCode='413'" in badging and "versionName='1.1.3'" in badging
     assert "native-code: 'arm64-v8a'" in badging
     assert 'leanback-launchable-activity' in badging
     record={'file':target.name,'bytes':target.stat().st_size,'sha256':sha(target.read_bytes()),
-            'version':'1.1.2','version_code':412,'same_signer_as_1_0_1':True,'certificate_sha256':certificates[1],
+            'version':'1.1.3','version_code':413,'same_signer_as_1_0_1':True,'certificate_sha256':certificates[1],
             'rom_included':False,'native_libraries_unchanged':True,'hd_textures_unchanged':428,
             'device_test':'Not performed'}
     (args.output/'Android-Build.json').write_text(json.dumps(record,indent=2)+'\n')

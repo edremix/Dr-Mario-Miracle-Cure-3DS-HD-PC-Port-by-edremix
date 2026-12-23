@@ -1,4 +1,4 @@
-"""Build only the ROM-free Windows 1.1.2 installer from pinned public inputs."""
+"""Build only the ROM-free Windows 1.1.3 installer from pinned public inputs."""
 import argparse
 import hashlib
 import html
@@ -14,7 +14,7 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE_SHA = '6a0df8fdefb6fd7d87f0b279df4b0ee1d4b7c900b91eac1f98e115772bcd4718'
-VERSION = '1.1.2'
+VERSION = '1.1.3'
 AUDIT = runpy.run_path(str(ROOT / 'windows/build-portable.py'))
 
 
@@ -75,11 +75,11 @@ def main(args):
         (sources / Path(natives[0]).name).write_bytes(native)
         shutil.copyfile(manifest, sources / 'setup.manifest')
         guide = (ROOT / 'docs/WINDOWS-INSTALLER.md').read_text(encoding='utf-8')
-        (sources / 'BUILD-SETUP.txt').write_text('Windows installer 1.1.2 corresponding sources. See Documentation/Installation-and-Setup.md for build requirements and the pinned base download. Restore these Sources files under windows/ and the guide under docs/WINDOWS-INSTALLER.md. Run windows/build-installer.py. The installer is a compiled .NET Framework x64 executable followed by a ZIP and a footer: ASCII DRM11ZIP, little-endian signed Int64 ZIP length, 32-byte SHA-256 of that ZIP. IMPORT is the only distributed setup flavor; UNINSTALLER builds the small uninstaller. /S /TEST=1 /D=<folder> /ROM=<file> supports isolated checks without registry or shortcut registration. Citra corresponding source and dependencies are in the included tar.xz. No ROM or private signing inputs are supplied.\n')
+        (sources / 'BUILD-SETUP.txt').write_text('Windows installer 1.1.3 corresponding sources. See Documentation/Installation-and-Setup.md for build requirements and the pinned base download. Restore these Sources files under windows/ and the guide under docs/WINDOWS-INSTALLER.md. Run windows/build-installer.py. The installer is a compiled .NET Framework x64 executable followed by a ZIP and a footer: ASCII DRM11ZIP, little-endian signed Int64 ZIP length, 32-byte SHA-256 of that ZIP. IMPORT is the only distributed setup flavor; UNINSTALLER builds the small uninstaller. /S /TEST=1 /D=<folder> /ROM=<file> supports isolated checks without registry or shortcut registration. Citra corresponding source and dependencies are in the included tar.xz. No ROM or private signing inputs are supplied.\n')
         docs = stage / 'Documentation'
         docs.mkdir()
         (docs / 'Installation-and-Setup.md').write_text(guide, encoding='utf-8')
-        (docs / 'Installation-and-Setup.html').write_text('<!doctype html><html lang="en"><meta charset="utf-8"><title>Dr. Mario HD 1.1.2 — Installation and Setup</title><style>body{font:16px/1.6 system-ui;max-width:980px;margin:40px auto;padding:24px;color:#183c42}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}</style><pre>' + html.escape(guide) + '</pre></html>', encoding='utf-8')
+        (docs / 'Installation-and-Setup.html').write_text('<!doctype html><html lang="en"><meta charset="utf-8"><title>Dr. Mario HD 1.1.3 — Installation and Setup</title><style>body{font:16px/1.6 system-ui;max-width:980px;margin:40px auto;padding:24px;color:#183c42}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}</style><pre>' + html.escape(guide) + '</pre></html>', encoding='utf-8')
         for p in stage.rglob('*'):
             if p.is_file(): AUDIT['audit_file'](p)
         archive_path = build / 'payload.zip'

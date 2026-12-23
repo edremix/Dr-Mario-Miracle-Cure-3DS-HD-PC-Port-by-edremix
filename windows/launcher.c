@@ -15,11 +15,12 @@ int WINAPI wWinMain(HINSTANCE instance,HINSTANCE previous,PWSTR command,int show
     if(swprintf_s(exe,32768,L"%s\\Emu\\citra-qt.exe",base)<0 ||
        swprintf_s(game,32768,L"%s\\Game\\DrMario.3ds",base)<0)return 1;
     int count=0;LPWSTR *args=CommandLineToArgvW(GetCommandLineW(),&count);
-    int settings=0,about=0,validate=0;
+    int settings=0,about=0,validate=0,windowed=0;
     for(int i=1;args && i<count;i++) {
         if(!wcscmp(args[i],L"--settings") || !wcscmp(args[i],L"--einstellungen"))settings=1;
         if(!wcscmp(args[i],L"--about"))about=1;
         if(!wcscmp(args[i],L"--validate"))validate=1;
+        if(!wcscmp(args[i],L"--windowed"))windowed=1;
     }
     if(PortableRequested(base,args,count)) {
         int result=PortableMain(base,args,count,settings,about,validate);
@@ -27,13 +28,13 @@ int WINAPI wWinMain(HINSTANCE instance,HINSTANCE previous,PWSTR command,int show
         return result;
     }
     if(args)LocalFree(args);
-    if(about){MessageBoxW(NULL,L"Dr. Mario Miracle Cure 3DS HD PC-Port by edremix\nRelease 1.1.2\nCitra-based Windows edition with HD textures.",L"About - Dr. Mario Miracle Cure 3DS HD PC-Port by edremix",MB_OK|MB_ICONINFORMATION);return 0;}
+    if(about){MessageBoxW(NULL,L"Dr. Mario Miracle Cure 3DS HD PC-Port by edremix\nRelease 1.1.3\nCitra-based Windows edition with HD textures.",L"About - Dr. Mario Miracle Cure 3DS HD PC-Port by edremix",MB_OK|MB_ICONINFORMATION);return 0;}
     if(GetFileAttributesW(exe)==INVALID_FILE_ATTRIBUTES || GetFileAttributesW(game)==INVALID_FILE_ATTRIBUTES) {
         MessageBoxW(NULL,L"The installation is incomplete. Please run the installer again. The Emu and Game folders must be next to DrMario.exe.",L"Dr. Mario Miracle Cure 3DS HD PC-Port by edremix",MB_OK|MB_ICONERROR);return 1;
     }
     if(validate)return 0;
     if(settings)swprintf_s(line,32768,L"\"%s\"",exe);
-    else swprintf_s(line,32768,L"\"%s\" \"%s\"",exe,game);
+    else swprintf_s(line,32768,L"\"%s\" %s \"%s\"",exe,windowed?L"-w":L"-f",game);
 
     // Citra's save filenames exceed MAX_PATH in deeply nested extracted folders.
     wchar_t documents[MAX_PATH],data[MAX_PATH],config[32768],path[MAX_PATH];

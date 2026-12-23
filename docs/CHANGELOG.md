@@ -1,5 +1,14 @@
 # Changelog
 
+## Shared Windows and Android 1.1.3 (versionCode 413)
+
+- Start the Windows installer and portable editions in borderless fullscreen by default; keep `--windowed` available.
+- Clarify which existing Citra layouts suit stacked, standard and ultrawide use in RecompLauncher and setup documentation.
+- Audit the available Citra dump: all 399 captured mip0 texture files have replacements; mip1/mip2 are intentionally skipped by the texture pack.
+- Keep the HD artwork and original 3D meshes unchanged. The texture audit found no uncovered active texture in the available dump.
+- Increase Android versionName to 1.1.3 and versionCode to 413 with the existing package ID and release signing certificate.
+- Publish ROM-free Windows portable, Windows installer and Android ARM64 packages on one release page with corresponding sources and SHA-256 checksums.
+
 ## Windows installer 1.1.2
 
 - Add the ROM-free import installer to the shared `v1.1.2` release alongside Windows portable and Android.

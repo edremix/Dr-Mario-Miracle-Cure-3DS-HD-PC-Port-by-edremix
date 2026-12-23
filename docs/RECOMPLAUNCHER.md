@@ -1,14 +1,14 @@
 # RecompLauncher support
 
-This is the existing **Citra-based** HD edition, not a native recompilation. Integration does not change gameplay, HD artwork, the emulator core or save/config formats. Windows portable 1.1.1 introduces the profile; the conventional installer (now also version 1.1.2) has no profile and is not a RecompLauncher download.
+This is the existing **Citra-based** HD edition, not a native recompilation. Integration does not change gameplay, HD artwork, the emulator core or save/config formats. The portable ZIP and conventional installer are version 1.1.3; only the portable ZIP is a RecompLauncher download.
 
 ## Play on Windows
 
-Extract `DrMario-HD-PC-Port-1.1.2-Windows-x64.zip` to a **short, writable local folder**, then add that folder using RecompLauncher's Developer tools / Add a build. Catalog installation needs the portable ZIP attached to a release and the project listed on RecompLauncher. The Windows ZIP and Android APK share [release 1.1.2](https://github.com/edremix/Dr-Mario-Miracle-Cure-3DS-HD-PC-Port-by-edremix/releases/tag/v1.1.2); catalog listing approval is separate.
+Extract `DrMario-HD-PC-Port-1.1.3-Windows-x64.zip` to a **short, writable local folder**, then add that folder using RecompLauncher's Developer tools / Add a build. Catalog installation needs the portable ZIP attached to a release and the project listed on RecompLauncher. The Windows ZIP, Windows installer and Android APK share [release 1.1.3](https://github.com/edremix/Dr-Mario-Miracle-Cure-3DS-HD-PC-Port-by-edremix/releases/tag/v1.1.3); catalog listing approval is separate.
 
 Easy Setup asks for your own Citra-readable `.3ds`, `.cci` or `.cxi` copy, title ID `000400000013BB00`. The ID identifies the game but does not certify decryption or an exact dump revision. CIA packages are not direct-play inputs to this starter. No ROM, decryption keys or firmware are downloaded or included.
 
-Press Play to start the game directly. Resolution, screen layout, HD textures and window mode are available on the game's page. Automatic window mode respects Citra's saved setting on desktop and starts fullscreen in Big Picture. No separate preparation step is needed: the emulator reads the selected ROM in place, so keep that file available.
+Press Play to start the game directly. Resolution, screen layout, HD textures and window mode are available on the game's page. Windows starts in borderless fullscreen by default; choose **Windowed** in RecompLauncher or pass `--windowed` to use a normal resizable window. For a wide or ultrawide desktop, choose **Side by side**. **Stacked** keeps the original handheld order, while the upper-screen layouts give more room to gameplay when lower-screen touch input is not needed. No separate preparation step is needed: the emulator reads the selected ROM in place, so keep that file available.
 
 Outside RecompLauncher, the portable `DrMario.exe` opens a ROM picker. `--settings` opens Citra's configuration window. The existing installer edition keeps its original no-argument behavior.
 
@@ -16,7 +16,7 @@ Outside RecompLauncher, the portable `DrMario.exe` opens a ROM picker. `--settin
 .\DrMario.exe --game="D:\My dumps\DrMario.cxi"
 ```
 
-Both `--game PATH` and `--game=PATH` are accepted. `--validate` checks the ROM header, runtime and settings initialization without opening Citra; failures return the profile's documented exit codes. `--fullscreen` and `--windowed` override automatic window mode.
+Both `--game PATH` and `--game=PATH` are accepted. `--validate` checks the ROM header, runtime and settings initialization without opening Citra; failures return the profile's documented exit codes. `--fullscreen` and `--windowed` override the borderless fullscreen default.
 
 ## Data, updates and backups
 
@@ -49,11 +49,11 @@ Use Python 3, Visual Studio C++ x64 Build Tools and a Windows SDK. Supply the un
 python windows/build-portable.py --runtime "D:\BuildInputs\Emu" --textures "D:\BuildInputs\Emu\user\load\textures" --citra-source "D:\BuildInputs\citra-unified-source-20240303-0ff3440.tar.xz" --output "D:\Release"
 ```
 
-The script compiles the same `DrMario.exe` players start, packages runtime files through an allowlist, checks for forbidden files, checks all 428 HD textures, includes the profile beside the executable and corresponding native source under `Sources`, verifies ZIP CRCs and writes SHA-256 checksums. Defaults are shipped separately as `Defaults/qt-config.ini`. Publish the resulting Windows ZIP as the PC build; keep source archives clearly named `source`/`Sources`. The updated 1.1.2 setup EXE is a conventional installer download on the shared release, not the RecompLauncher artifact; see [installer setup](WINDOWS-INSTALLER.md).
+The script compiles the same `DrMario.exe` players start, packages runtime files through an allowlist, checks for forbidden files, checks all 428 HD textures, includes the profile beside the executable and corresponding native source under `Sources`, verifies ZIP CRCs and writes SHA-256 checksums. Defaults are shipped separately as `Defaults/qt-config.ini`. Publish the resulting Windows ZIP as the PC build; keep source archives clearly named `source`/`Sources`. The updated 1.1.3 setup EXE is a conventional installer download on the shared release, not the RecompLauncher artifact; see [installer setup](WINDOWS-INSTALLER.md).
 
-Optionally pass `--android-apk PATH` to copy the existing signed **ROM-free Android 1.1.2** APK to `DrMario-HD-1.1.2-Android-arm64.apk`. Both build version defaults are now 1.1.2. The APK is copied byte for byte to preserve its signature; passing another APK does not change its embedded version. Future Android code changes must increase `versionCode`, preserve the application ID and use the original release key. Never publish the bundled-ROM flavor.
+Optionally pass `--android-apk PATH` to copy the existing signed **ROM-free Android 1.1.3** APK to `DrMario-HD-1.1.3-Android-arm64.apk`. Both build version defaults are now 1.1.3. The APK is copied byte for byte to preserve its signature; passing another APK does not change its embedded version. Future Android code changes must increase `versionCode`, preserve the application ID and use the original release key. Never publish the bundled-ROM flavor.
 
-Android 1.1.2 adds the official save door for its existing private game-save folder, launcher return behavior, controller-menu routing and an Android TV launcher entry/banner. The PC profile does not set `android_saves_shared`: Android and PC backups remain separate. See the [Android setup/update guide](ANDROID-RECOMPLAUNCHER.md). Real Android device, Binder authentication and cloud round-trip tests are still pending.
+Android 1.1.3 adds the official save door for its existing private game-save folder, launcher return behavior, controller-menu routing and an Android TV launcher entry/banner. The PC profile does not set `android_saves_shared`: Android and PC backups remain separate. See the [Android setup/update guide](ANDROID-RECOMPLAUNCHER.md). Real Android device, Binder authentication and cloud round-trip tests are still pending.
 
 ## Validate
 

@@ -104,7 +104,7 @@ def main(args):
     destination = root / 'rejected-corruption'
     run(corrupt, ['/S', '/TEST=1', '/D=' + str(destination), '/ROM=' + str(fixture)], 2)
     assert not destination.exists() and sha(fixture.read_bytes()) == digest
-    report = {'version': '1.1.2', 'rom_free': True, 'textures': 428,
+    report = {'version': '1.1.3', 'rom_free': True, 'textures': 428,
               'runtime_and_hd_equal_to_1_1': True, 'fresh_install': True,
               'upgrade_from_1_1': True, 'config_and_save_preservation': True,
               'rom_import_header_fixture': True, 'uninstall_preserves_data': True,

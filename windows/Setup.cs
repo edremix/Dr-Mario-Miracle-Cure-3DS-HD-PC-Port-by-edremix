@@ -15,12 +15,12 @@ using Microsoft.Win32;
 [assembly:System.Reflection.AssemblyTitle("Dr. Mario Miracle Cure 3DS HD PC-Port by edremix")]
 [assembly:System.Reflection.AssemblyProduct("Dr. Mario Miracle Cure 3DS HD PC-Port by edremix")]
 [assembly:System.Reflection.AssemblyCompany("edremix")]
-[assembly:System.Reflection.AssemblyVersion("1.1.2.0")]
-[assembly:System.Reflection.AssemblyFileVersion("1.1.2.0")]
+[assembly:System.Reflection.AssemblyVersion("1.1.3.0")]
+[assembly:System.Reflection.AssemblyFileVersion("1.1.3.0")]
 
 internal static class Program {
     internal const string Title="Dr. Mario Miracle Cure 3DS HD PC-Port by edremix";
-    internal const string Version="1.1.2";
+    internal const string Version="1.1.3";
     internal const string ProductId="edremix-drmario-hd-windows-1";
     internal const string RegPath=@"Software\edremix\DrMarioHD";
     internal const string UninstallKey=@"Software\Microsoft\Windows\CurrentVersion\Uninstall\DrMarioHD";

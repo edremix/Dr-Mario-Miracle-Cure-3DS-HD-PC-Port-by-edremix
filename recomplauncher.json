@@ -111,27 +111,28 @@
       "id": "layout",
       "label": "Screen layout",
       "group": "Graphics",
+      "help": "Choose the arrangement for your monitor. Side by side uses the width well on ultrawide displays; stacked preserves the handheld order; upper-screen layouts make gameplay larger when you do not need the lower touch screen.",
       "choices": [
         {
-          "label": "Original stacked",
+          "label": "Stacked (original handheld order)",
           "set": {
             "Layout/layout_option": "0"
           }
         },
         {
-          "label": "Upper screen only",
+          "label": "Upper screen only (largest gameplay view)",
           "set": {
             "Layout/layout_option": "1"
           }
         },
         {
-          "label": "Large upper screen",
+          "label": "Large upper screen with lower touch screen",
           "set": {
             "Layout/layout_option": "2"
           }
         },
         {
-          "label": "Side by side (HD default)",
+          "label": "Side by side (wide / ultrawide default)",
           "set": {
             "Layout/layout_option": "3"
           }
@@ -167,9 +168,10 @@
       "id": "window",
       "label": "Window mode",
       "in": "args",
+      "help": "The default is borderless fullscreen. Choose Windowed to run Citra in a regular resizable window.",
       "choices": [
         {
-          "label": "Automatic (fullscreen in Big Picture)",
+          "label": "Default (borderless fullscreen)",
           "args": []
         },
         {

@@ -6,7 +6,7 @@ The HD edition combines replacement artwork, original-faithful texture upscaling
 
 ## Texture coverage and approach
 
-- **428 of 428 currently captured texture files have replacements.** This count includes hash variants of the same artwork; it is not a count of 428 independently redrawn images.
+- **428 of 428 currently captured texture files have replacements.** This count includes hash variants of the same artwork; it is not a count of 428 independently redrawn images. A direct audit of the available Citra dump found all 399 mip0 PNGs covered; four mip1/mip2 files are intentionally skipped by the pack's `skip_mipmap` option. See [texture coverage audit](HD-TEXTURE-COVERAGE.md).
 - Selected sprites, symbols, labels, backgrounds and interface pieces were redrawn at higher resolution. The original layout and state colours were retained.
 - Remaining artwork was upscaled without redesigning it. The completion pass covered 132 remaining source groups / 175 hash variants, including portraits, logos, font atlases and model/material textures.
 - Small transparent sprites and suitable font atlases use xBRZ-based scaling. Continuous UV/material textures use Lanczos scaling to preserve their arrangement.
@@ -66,7 +66,7 @@ The HD edition combines replacement artwork, original-faithful texture upscaling
 
 ## Ultrawide screenshots and limits
 
-The screenshot gallery shows actual Citra output. Ultrawide and super-ultrawide examples demonstrate arranging the two original 3DS screens inside a wider desktop viewport. Their original aspect ratios are preserved; black margins may remain.
+The screenshot gallery shows actual Citra output. Ultrawide and super-ultrawide examples demonstrate arranging the two original 3DS screens inside a wider desktop viewport. Their original aspect ratios are preserved; black margins may remain. The Windows launcher defaults to borderless fullscreen; RecompLauncher exposes windowed mode and the existing stacked, upper-screen and side-by-side Citra layouts.
 
 This is a display-layout demonstration, not a claim that the game has a new camera, extended 3D field of view or a native ultrawide game patch. Screenshot dimensions and layout notes are listed in the [gallery](SCREENSHOTS.md).
 

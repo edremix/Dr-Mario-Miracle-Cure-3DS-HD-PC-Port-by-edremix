@@ -1,17 +1,17 @@
-# Android 1.1.2 — installation, controllers and RecompLauncher
+# Android 1.1.3 — installation, controllers and RecompLauncher
 
 **Dr. Mario Miracle Cure 3DS HD PC-Port by edremix**
 
-This ROM-free Android update adds RecompLauncher game-save integration, return-to-library behavior and controller menu navigation. The Citra Nightly 2104 core, the seven ARM64 libraries and all 428 HD textures are unchanged. Windows portable 1.1.1 remains the current PC build; the platforms have independent frontend versions.
+This ROM-free Android update carries forward RecompLauncher game-save integration, return-to-library behavior and controller menu navigation. The Citra Nightly 2104 core, the seven ARM64 libraries and all 428 HD textures are unchanged. Windows and Android are published together as version 1.1.3.
 
 ## Install or update
 
-1. Download `DrMario-HD-1.1.2-Android-arm64.apk` from the project's Android release.
+1. Download `DrMario-HD-1.1.3-Android-arm64.apk` from the [shared Windows and Android release](https://github.com/edremix/Dr-Mario-Miracle-Cure-3DS-HD-PC-Port-by-edremix/releases/tag/v1.1.3).
 2. Install it **over the existing ROM-free Android 1.0.1 app**. Do not uninstall first: the application ID and release signing certificate are unchanged, so the existing ROM import, local saves, graphics settings and controller mappings remain in the same private app storage.
 3. If this is a new installation, select your own compatible Dr. Mario: Miracle Cure `.3ds`, `.cci` or `.cxi` dump (title ID `000400000013BB00`). No ROM, decryption keys or firmware are included or fetched.
 4. Pair your controller before opening the app. Existing custom mappings in this Dr. Mario app take precedence over the existing gamepad defaults.
 
-Requires ARM64 and Android 9 or newer. The existing native Citra libraries still use 4 KB alignment; this update does not remove their historical 16 KB Android compatibility limitation. This is the same `.importer` package as the old ROM-free APK, not the separate `.complete` package. The APK has versionName `1.1.2` and versionCode `412` (previously `1.0.1` / `401`).
+Requires ARM64 and Android 9 or newer. The existing native Citra libraries still use 4 KB alignment; this update does not remove their historical 16 KB Android compatibility limitation. This is the same `.importer` package as the old ROM-free APK, not the separate `.complete` package. The APK has versionName `1.1.3` and versionCode `413` (previously `1.1.2` / `412`).
 
 ## RecompLauncher and cloud saves
 

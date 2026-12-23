@@ -14,8 +14,8 @@ BEGIN
    VALUE "CompanyName", "edremix\0"
    VALUE "FileDescription", "Dr. Mario Miracle Cure 3DS HD PC-Port by edremix\0"
    VALUE "ProductName", "Dr. Mario Miracle Cure 3DS HD PC-Port by edremix\0"
-   VALUE "FileVersion", "1.1.2.0\0"
-   VALUE "ProductVersion", "1.1.2\0"
+   VALUE "FileVersion", "1.1.3.0\0"
+   VALUE "ProductVersion", "1.1.3\0"
    VALUE "OriginalFilename", "DrMario.exe\0"
   END
  END

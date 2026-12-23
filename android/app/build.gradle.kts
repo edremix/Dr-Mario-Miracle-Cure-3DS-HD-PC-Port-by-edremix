@@ -12,8 +12,8 @@ android {
         applicationId = "de.edremix.drmario"
         minSdk = 28
         targetSdk = 34
-        versionCode = 412
-        versionName = "1.1.2"
+        versionCode = 413
+        versionName = "1.1.3"
         ndk { abiFilters += "arm64-v8a" }
         buildConfigField("String", "GIT_HASH", "\"0ff3440-standalone\"")
         buildConfigField("String", "BRANCH", "\"Citra DrMario standalone\"")

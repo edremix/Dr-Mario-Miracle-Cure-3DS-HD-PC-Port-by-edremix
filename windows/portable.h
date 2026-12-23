@@ -144,9 +144,7 @@ static int PortableMain(const wchar_t *base,LPWSTR *args,int count,int settings,
        !PWrite(L"UI",L"Updater\\update_on_close",L"false") ||
        !PWrite(L"UI",L"Updater\\update_on_close\\default",L"false"))goto done;
     if(validate){result=0;goto done;}
-    wchar_t mode[32]={0};GetEnvironmentVariableW(L"RECOMPLAUNCHER_MODE",mode,32);
-    const wchar_t *window=L"";
-    if(!wcscmp(mode,L"bigpicture"))window=L" -f";
+    const wchar_t *window=L" -f";
     for(int i=1;i<count;i++) {
         if(!wcscmp(args[i],L"--fullscreen"))window=L" -f";
         if(!wcscmp(args[i],L"--windowed"))window=L" -w";
